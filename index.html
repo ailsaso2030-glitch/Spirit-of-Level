@@ -1,79 +1,31 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spirit of Level</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b0b10">
-<style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0b0b10;color:#fff;padding:16px 16px 90px}
-h1{color:#f5c542;text-align:center}.card{background:#171722;border:1px solid #f5c54255;border-radius:18px;padding:16px;margin:14px 0}
-input,select,textarea{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #444;background:#222;color:#fff;font-size:16px}
-button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:14px;background:linear-gradient(45deg,#b8860b,#ffd700);font-weight:bold;font-size:17px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.app{background:#1d1d2b;border-radius:18px;padding:18px;text-align:center;border:1px solid #f5c54244}
-.icon{font-size:42px}.banner{background:linear-gradient(45deg,#3a2a00,#b8860b);border-radius:18px;padding:22px;text-align:center;font-size:22px;font-weight:bold}
-.pack{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.pack div{background:#222;border:1px solid #f5c54266;border-radius:13px;padding:13px;text-align:center;cursor:pointer}
-.pack .sel{background:#f5c542;color:#000;font-weight:bold}.hide{display:none}
-nav{position:fixed;bottom:0;right:0;left:0;background:#14141e;display:flex;justify-content:space-around;padding:13px;border-top:1px solid #f5c54255}
-nav span{cursor:pointer;text-align:center}
-</style>
-</head>
-<body>
-<h1>👑 Spirit of Level</h1>
-<div class="banner">🔥 عروض عالمية<br>شحن فوري لجميع البرامج</div>
-
-<div id="login" class="card">
-<h2>تسجيل الدخول</h2>
-<input id="name" placeholder="اسمك">
-<input id="phone" placeholder="رقم التليفون">
-<input id="gmail" placeholder="الجيميل">
-<button onclick="login()">دخول المنصة</button>
-</div>
-
-<div id="home" class="hide">
-<div class="card">أهلا <b id="user"></b><br>💰 محفظتي: <b>0 جنيه</b></div>
-<input placeholder="🔍 ابحث عن أي برنامج">
-<h2>البرامج</h2>
-<div class="grid" id="apps"></div>
-</div>
-
-<div id="product" class="hide card">
-<h2 id="pname"></h2>
-<div class="pack" id="packs"></div>
-<input id="uid" placeholder="اكتب الآي دي بتاعك">
-<p>الدفع فودافون كاش: <b>01020170041</b></p>
-<button onclick="order()">اشحن الآن</button>
-<button onclick="show('home')">رجوع</button>
-</div>
-
-<div id="orders" class="hide card"><h2>طلباتي</h2><div id="olist">لا توجد طلبات بعد</div></div>
-
-<div id="chat" class="hide card">
-<h2>💬 دردشة خاصة مع الإدارة</h2>
-<div id="msgs"></div>
-<textarea id="msg" placeholder="اكتب رسالتك"></textarea>
-<button onclick="send()">إرسال</button>
-</div>
-
-<nav>
-<span onclick="show('home')">🏠<br>الرئيسية</span>
-<span onclick="show('orders')">🧾<br>طلباتي</span>
-<span onclick="show('chat')">💬<br>الدردشة</span>
-</nav>
-
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spirit of Level</title><link rel="manifest" href="manifest.json"><style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0b0b12;color:#fff}
+header{position:sticky;top:0;background:#111;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4af37}
+.logo{font-size:22px;font-weight:bold}.logo span{color:#d4af37}.wallet{background:#d4af37;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold}
+.hero{margin:15px;padding:25px;border-radius:20px;background:linear-gradient(135deg,#3a2a00,#d4af37);color:#000}
+.hero h1{margin:0;font-size:28px}.search{margin:0 15px}input{width:100%;padding:14px;border-radius:14px;border:1px solid #333;background:#171722;color:#fff;font-size:16px}
+.cats{display:flex;gap:8px;padding:15px;overflow:auto}.cats button{border:0;padding:10px 18px;border-radius:20px;background:#222;color:#fff}.cats button.on{background:#d4af37;color:#000;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 90px}
+.card{background:#171722;border:1px solid #2a2a3a;border-radius:18px;padding:16px;text-align:center;cursor:pointer}
+.icon{width:64px;height:64px;margin:auto;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:bold;background:linear-gradient(135deg,#d4af37,#7a5c00);color:#000}
+.card h3{margin:10px 0 4px}.card p{margin:0;color:#d4af37}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);padding:20px}.box{background:#171722;border-radius:20px;padding:20px;margin-top:60px}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.pack{border:1px solid #444;padding:14px;border-radius:14px;text-align:center;cursor:pointer}.pack.on{border-color:#d4af37;background:#2a2200}
+.pay{width:100%;padding:15px;border:0;border-radius:14px;background:#d4af37;font-size:17px;font-weight:bold;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #333}
+</style></head><body>
+<header><div class="logo">Spirit <span>of Level</span></div><div class="wallet">محفظتي 0 ج</div></header>
+<div class="hero"><h1>اشحن أي برنامج في ثواني ⚡</h1><p>دردشة • لايف • ألعاب — دفع فودافون كاش وفيزا وفوري</p></div>
+<div class="search"><input id="s" placeholder="🔍 ابحث عن برنامج..." oninput="render()"></div>
+<div class="cats"><button class="on" onclick="cat('الكل',this)">الكل</button><button onclick="cat('دردشة',this)">دردشة</button><button onclick="cat('لايف',this)">لايف</button><button onclick="cat('ألعاب',this)">ألعاب</button></div>
+<div class="grid" id="g"></div>
+<div class="modal" id="m"><div class="box"><h2 id="t"></h2><div class="packs" id="p"></div><input id="uid" placeholder="اكتب الآي دي بتاعك"><button class="pay" onclick="order()">ادفع واشحن الآن</button><button class="pay" style="background:#333;color:#fff" onclick="m.style.display='none'">إغلاق</button></div></div>
+<nav><span>🏠 الرئيسية</span><span>🧾 طلباتي</span><span>👛 محفظتي</span><span>👤 حسابي</span></nav>
 <script>
-let apps=[["YoHo","🎙️"],["Xena Live","📺"],["HiParty","🎉"],["Karak","🎤"],["Bigo Live","🔴"],["Yalla","🗣️"]];
-let cur="",sel="";
-apps.forEach(a=>{document.getElementById('apps').innerHTML+=`<div class="app" onclick="openApp('${a[0]}')"><div class="icon">${a[1]}</div><h3>${a[0]}</h3><p>شحن فوري</p></div>`});
-function show(id){['login','home','product','orders','chat'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide')}
-function login(){let n=document.getElementById('name').value;if(!n)return alert('اكتب اسمك');localStorage.user=n;document.getElementById('user').innerText=n;show('home')}
-function openApp(n){cur=n;document.getElementById('pname').innerText=n;let p=document.getElementById('packs');p.innerHTML='';[50,100,200,500,1000,2000].forEach(v=>{p.innerHTML+=`<div onclick="selPack(this,'${v}')">${v}<br>جنيه</div>`});show('product')}
-function selPack(e,v){sel=v;document.querySelectorAll('.pack div').forEach(x=>x.classList.remove('sel'));e.classList.add('sel')}
-function order(){let id=document.getElementById('uid').value;if(!sel||!id)return alert('اختار الباقة واكتب الآي دي');let o=`${cur} - ${sel} جنيه - ID: ${id}`;localStorage.order=o;document.getElementById('olist').innerText=o;alert('تم استلام طلبك، حول فودافون كاش على 01020170041');show('orders')}
-function send(){let m=document.getElementById('msg').value;if(m)document.getElementById('msgs').innerHTML+=`<p>أنت: ${m}</p>`;document.getElementById('msg').value=''}
-if(localStorage.user){document.getElementById('user').innerText=localStorage.user;show('home')}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script>
-</body>
-</html>
+let apps=[["YoHo","دردشة","Y"],["Xena Live","لايف","X"],["HiParty","دردشة","H"],["Karak","لايف","K"],["Bigo Live","لايف","B"],["Yalla","دردشة","Y"],["Poppo Live","لايف","P"],["SoulChill","دردشة","S"]],c="الكل",app="",pack="";
+function cat(x,b){c=x;document.querySelectorAll('.cats button').forEach(e=>e.classList.remove('on'));b.classList.add('on');render()}
+function render(){g.innerHTML=apps.filter(a=>(c=="الكل"||a[1]==c)&&a[0].toLowerCase().includes(s.value.toLowerCase())).map(a=>`<div class="card" onclick="openApp('${a[0]}')"><div class="icon">${a[2]}</div><h3>${a[0]}</h3><p>${a[1]} • ابدأ من 50 ج</p></div>`).join("")}
+function openApp(a){app=a;t.textContent="شحن "+a;p.innerHTML=["1000 كوين - 50 ج","5000 كوين - 240 ج","10000 كوين - 470 ج","50000 كوين - 2300 ج"].map(x=>`<div class="pack" onclick="pack='${x}';document.querySelectorAll('.pack').forEach(e=>e.classList.remove('on'));this.classList.add('on')">${x}</div>`).join("");m.style.display="block"}
+function order(){if(!pack||!uid.value)return alert("اختار باقة واكتب الآي دي");alert("تم استلام طلبك ✅\n"+app+"\n"+pack+"\nID: "+uid.value)}
+render();if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
